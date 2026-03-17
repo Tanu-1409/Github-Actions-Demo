@@ -1,26 +1,22 @@
-name : Node CI DEMO
-on : [push]
+name: Node CI DEMO
 
+on: [push]
 
 jobs:
-   build:
-   runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-   steps:
-   - name: Checkout code
-     uses: actions/Checkout-node@v4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-   - name: Setup Node
-     uses: actions/setup-node@v4
-     with:
-      node-version: 18
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
 
+      - name: Check Node version
+        run: node -v
 
-   -  name: Check Node version
-      run: node -v
-
-   -   name: Run Application
-       run: node index.js
-
-
-
+      - name: Run Application
+        run: node index.js
